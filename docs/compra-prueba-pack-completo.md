@@ -22,7 +22,7 @@ Procedimiento ejecutado para verificar que el **Pack Completo** (`pack-completo`
 | Juvenil (`curso-juvenil`) | $39.900 |
 | Profesional (`curso-profesional`) | $69.900 |
 | Biblioteca (`biblioteca-entrenamiento`) | $29.900 (tramo hasta 30/11) |
-| Planificador con IA (`planificador-ia`) | $39.900 (hasta 18/12) |
+| Planificador con IA (`planificador-ia`) | $39.900 (hasta 31/01/2027) |
 | **Suma por separado vigente** | **$214.500** |
 | **Pack Completo** | **$169.900** (ahorro $44.600) |
 | Pack Infantil+Juvenil | $69.900 |

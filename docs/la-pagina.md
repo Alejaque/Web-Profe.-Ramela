@@ -14,8 +14,8 @@ Todos los precios están en pesos argentinos (ARS) y son de **pago único** (sin
 | Formación en Fútbol Juvenil (`curso-juvenil`) | Habilitado | $54.900 | **$39.900** ($34.900 p/ compradores del Infantil por WhatsApp) | Fijo en `src/lib/catalog-seed.ts` |
 | Pack Infantil + Juvenil (`pack-infantil-juvenil`) | Habilitado | — | **$69.900** (ahorro de $4.900 sobre $74.800) | Fijo en `src/lib/catalog-seed.ts` |
 | Formación en Fútbol Profesional (`curso-profesional`) | Habilitado | $89.900 | **$69.900** | Fijo en `src/lib/catalog-seed.ts` |
-| Biblioteca de Material (`biblioteca-entrenamiento`) | Habilitado | $39.900 | **$29.900** (hasta 30/11) → **$32.900** (hasta 18/12) → $39.900 | Por tramos con fecha en `src/lib/ofertas.ts` |
-| Planificador con IA (`planificador-ia`) | Habilitado | $49.900 | **$39.900** (hasta 18/12) → $49.900 | Por tramos con fecha en `src/lib/ofertas.ts` |
+| Biblioteca de Material (`biblioteca-entrenamiento`) | Habilitado | $39.900 | **$29.900** (hasta 30/11) → **$32.900** (hasta 31/01/2027) → $39.900 | Por tramos con fecha en `src/lib/ofertas.ts` |
+| Planificador con IA (`planificador-ia`) | Habilitado | $49.900 | **$39.900** (hasta 31/01/2027) → $49.900 | Por tramos con fecha en `src/lib/ofertas.ts` |
 | Pack Completo (`pack-completo`) | Habilitado (destacado) | — | **$169.900** (por separado vigente $214.500, ahorro $44.600) | Sin precio tachado; compara contra la suma vigente de sus 5 productos (`src/components/ProductPrice.tsx` + `src/lib/ofertas.ts`) |
 
 ### Ofertas con vencimiento automático (`src/lib/ofertas.ts`)
@@ -23,8 +23,8 @@ Todos los precios están en pesos argentinos (ARS) y son de **pago único** (sin
 La Biblioteca y el Planificador tienen ofertas en **dos tramos** con fecha de cierre en hora de Argentina (`-03:00`):
 
 1. **Hasta el 30 de noviembre a las 23:59** (*Cierre de temporada / Lanzamiento*): Biblioteca a $29.900, Planificador a $39.900.
-2. **Del 1 al 18 de diciembre a las 23:59** (*Antes de la pretemporada*, coincide con el aguinaldo): Biblioteca a $32.900, Planificador a $39.900.
-3. **Desde el 19 de diciembre**: vencen todos los tramos, desaparece la franja superior de oferta y cada producto vuelve solo a su precio de lista ($39.900 y $49.900), sin tener que acordarse de editar nada.
+2. **Del 1 de diciembre al 31 de enero de 2027 a las 23:59** (*Antes de la pretemporada*, arranca con el aguinaldo y sigue toda la pretemporada): Biblioteca a $32.900, Planificador a $39.900.
+3. **Desde el 1 de febrero de 2027**: vencen todos los tramos, desaparece la franja superior de oferta y cada producto vuelve solo a su precio de lista ($39.900 y $49.900), sin tener que acordarse de editar nada.
 
 Tanto la vitrina como `/api/mp` llaman a `aplicarOfertas(SEED_PRODUCTS)` para que el número que se ve en pantalla sea siempre el mismo que cobra Mercado Pago.
 

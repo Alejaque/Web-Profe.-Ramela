@@ -9,7 +9,7 @@ Precios y habilitación aprobados por el titular en la conversación. No se inve
 | Pack Infantil + Juvenil | No se presenta un precio anterior ficticio | $69.900 |
 | Profesional | $89.900 | $69.900 |
 
-El pack se compara explícitamente con **las ofertas individuales actuales** ($74.800), con ahorro de $4.900. El Profesional se habilitó el 18/10 con precio de lanzamiento de $69.900 (lista $89.900). Biblioteca y Planificador IA se habilitaron con oferta por tramos hasta el 18/12. El **Pack Completo** (todos los niveles + Biblioteca + Planificador con IA) quedó habilitado el 19/10 a **$169.900** (por separado vigente $214.500, ahorro $44.600), sin precio tachado y como tarjeta destacada de la portada.
+El pack se compara explícitamente con **las ofertas individuales actuales** ($74.800), con ahorro de $4.900. El Profesional se habilitó el 18/10 con precio de lanzamiento de $69.900 (lista $89.900). Biblioteca y Planificador IA se habilitaron con oferta por tramos hasta el 31/01/2027 (el tramo del aguinaldo se extendió todo enero a pedido del titular, 18/12/2026). El **Pack Completo** (todos los niveles + Biblioteca + Planificador con IA) quedó habilitado el 19/10 a **$169.900** (por separado vigente $214.500, ahorro $44.600), sin precio tachado y como tarjeta destacada de la portada.
 
 ## Compradores previos del Infantil
 
