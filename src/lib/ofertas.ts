@@ -14,8 +14,9 @@ import type { Product } from "@/lib/types";
  *   define quién sigue el año que viene y se empieza a armar la pretemporada.
  *   Coincide además con Black Friday, así que la razón del descuento ya está
  *   instalada y no hay que inventarla.
- * - Hasta el 18 de diciembre se paga el aguinaldo (el SAC vence ese día), así
- *   que hay plata circulando justo antes de la pretemporada.
+ * - Hasta el 31 de enero la oferta de lanzamiento sigue abierta: el tramo del
+ *   aguinaldo se extendió para acompañar toda la pretemporada, que es cuando
+ *   los entrenadores arman la planificación del año.
  *
  * Las fechas se escriben con el offset de Argentina (UTC-3, sin horario de
  * verano) para que el cierre caiga a la medianoche de acá y no de otro lado.
@@ -48,8 +49,8 @@ export const OFERTAS: Record<string, Oferta> = {
       },
       {
         precio: 32900,
-        termina: "2026-12-18T23:59:59-03:00",
-        badge: "Hasta el 18/12",
+        termina: "2027-01-31T23:59:59-03:00",
+        badge: "Hasta el 31/01",
         excusa: "Antes de la pretemporada",
       },
     ],
@@ -65,8 +66,8 @@ export const OFERTAS: Record<string, Oferta> = {
       },
       {
         precio: 39900,
-        termina: "2026-12-18T23:59:59-03:00",
-        badge: "Hasta el 18/12",
+        termina: "2027-01-31T23:59:59-03:00",
+        badge: "Hasta el 31/01",
         excusa: "Antes de la pretemporada",
       },
     ],
