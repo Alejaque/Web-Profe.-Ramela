@@ -193,12 +193,16 @@ test("la Biblioteca se vende a 29900 y se entrega como cualquier otro curso", as
   const carrito = resolveCartProducts(["biblioteca-entrenamiento", "curso-infantil"], aplicarOfertas(SEED_PRODUCTS, HOY));
   assert.deepEqual(carrito.map((p) => p.slug), ["curso-infantil", "biblioteca-entrenamiento"]);
   assert.equal(carrito.reduce((sum, p) => sum + p.priceArs, 0), 34900 + 29900);
+  // El checkout cobra con la hora real, así que se compara contra el precio que
+  // muestra la vitrina hoy: si se clavara un número, el test se rompería solo
+  // cada vez que cambia el tramo.
+  const precioDeHoy = vigente("biblioteca-entrenamiento", new Date()).priceArs;
   await withPaymentMock(async (requests) => {
     const response = await POST(order(["biblioteca-entrenamiento"], { total: 1, priceArs: 1 }));
     assert.equal(response.status, 200);
     const sent = JSON.parse(String(requests.at(-1)?.init?.body));
     assert.equal(sent.items.length, 1);
-    assert.equal(sent.items[0].unit_price, 29900);
+    assert.equal(sent.items[0].unit_price, precioDeHoy);
     assert.equal(sent.metadata.slugs, "biblioteca-entrenamiento");
   }, { init_point: "https://example.com/payment" });
   assert.deepEqual(resolveDeliveryProducts(["biblioteca-entrenamiento"], SEED_PRODUCTS).map((p) => p.slug), ["biblioteca-entrenamiento"]);
@@ -245,8 +249,8 @@ test("pago pendiente o identificación inválida no revela enlaces de entrega", 
 const T1 = new Date("2026-10-19T12:00:00-03:00");
 const T1_BORDE = new Date("2026-11-30T22:00:00-03:00");
 const T2 = new Date("2026-12-01T10:00:00-03:00");
-const T2_BORDE = new Date("2026-12-18T22:00:00-03:00");
-const DESPUES = new Date("2026-12-20T10:00:00-03:00");
+const T2_BORDE = new Date("2027-01-31T22:00:00-03:00");
+const DESPUES = new Date("2027-02-01T10:00:00-03:00");
 
 test("la Biblioteca pasa por los dos tramos y vuelve a su precio de lista", () => {
   const en = (cuando: Date) => vigente("biblioteca-entrenamiento", cuando);
@@ -256,10 +260,10 @@ test("la Biblioteca pasa por los dos tramos y vuelve a su precio de lista", () =
   assert.equal(en(T1).compareAtPriceArs, 39900);
   assert.equal(en(T1_BORDE).priceArs, 29900, "el 30/11 a la noche todavía rige el tramo 1");
 
-  // Tramo 2: con el aguinaldo, hasta el 18 de diciembre. Sube, pero sigue debajo de lista.
+  // Tramo 2: el del aguinaldo, extendido hasta el 31 de enero. Sube, pero sigue debajo de lista.
   assert.equal(en(T2).priceArs, 32900);
   assert.equal(en(T2).compareAtPriceArs, 39900);
-  assert.equal(en(T2_BORDE).priceArs, 32900, "el 18/12 a la noche todavía rige el tramo 2");
+  assert.equal(en(T2_BORDE).priceArs, 32900, "el 31/01 a la noche todavía rige el tramo 2");
 
   // Vencido: vuelve a lista y deja de prometer un descuento que ya no existe.
   assert.equal(en(DESPUES).priceArs, 39900);
@@ -268,7 +272,7 @@ test("la Biblioteca pasa por los dos tramos y vuelve a su precio de lista", () =
   assert.equal(en(DESPUES).ofertaTermina, undefined);
 });
 
-test("el Planificador mantiene los 39900 hasta el 18 de diciembre y después va a lista", () => {
+test("el Planificador mantiene los 39900 hasta el 31 de enero y después va a lista", () => {
   const en = (cuando: Date) => vigente("planificador-ia", cuando);
   assert.equal(en(T1).priceArs, 39900);
   assert.equal(en(T2).priceArs, 39900);
